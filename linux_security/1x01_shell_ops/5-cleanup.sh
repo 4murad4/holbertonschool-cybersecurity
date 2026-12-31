@@ -1,0 +1,10 @@
+#!/bin/bash
+while IFS= read -r username; do
+    [ -z "$username" ] && continue
+    if id "$username" &>/dev/null; then
+        usermod -L "$username"
+        echo "User $username locked"
+    else
+        echo "User $username not found"
+    fi
+done < "$1"
